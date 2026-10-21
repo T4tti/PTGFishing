@@ -1,0 +1,9 @@
+opencv-python>=4.8.0
+numpy>=1.25.2
+Pillow>=10.0.0
+Pymem>=1.13.0
+psutil>=5.9.5
+pywin32>=306
+pycryptodome>=3.20.0
+requests>=2.31.0
+cx_Freeze>=6.15.16
