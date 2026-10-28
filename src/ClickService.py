@@ -124,11 +124,12 @@ class ClickService:
 
     def tapStoreButton(self):
         print('tapping store fish')
-        self.click(997, 570)
+        # Center của nút 'Bảo quản' (926, 610) trong độ phân giải 1280x720, tránh xa ô 'Thành viên Bán tức thì' (~719, 600)
+        self.click(926, 610)
 
     def tapSellButton(self):
-        print('tapping sell')
-        self.click(870, 570)
+        # Đã loại bỏ bán cá tức thì, chuyển sang bảo quản
+        self.tapStoreButton()
 
     def tapRepairRod(self):
         print('tapping repair')
@@ -137,12 +138,10 @@ class ClickService:
         self.click(650, 540)
 
     def tapOKSaleButton(self):
-        print('tapping OK sale')
-        self.click(640, 550)
+        pass
 
     def tapOKSellCrowned(self):
-        print('tapping sell crown')
-        self.click(720, 540)
+        pass
 
     def tapOKOpenCard(self):
         print('tapping OK')

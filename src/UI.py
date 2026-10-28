@@ -77,38 +77,26 @@ class UI:
             with open(SETTINGS_PATH, 'rb') as f:
                 data = pickle.load(f)
                 data = data.split()
-                self.ckSellFish = True if int(data[0]) == 1 else False
-                self.ckKeepWhite = True if int(data[1]) == 1 else False
-                self.ckKeepGreen = True if int(data[2]) == 1 else False
-                self.ckKeepBlue = True if int(data[3]) == 1 else False
-                self.ckKeepPurple = True if int(data[4]) == 1 else False
-                self.ckKeepVvip = True if int(data[5]) == 1 else False
-                self.ckKeepBigFish = True if int(data[6]) == 1 else False
-                self.ckKeepWhiteCrowned = True if int(data[7]) == 1 else False
-                self.ckKeepGreenCrowned = True if int(data[8]) == 1 else False
-                self.ckKeepBlueCrowned = True if int(data[9]) == 1 else False
-                self.ckKeepPurpleCrowned = True if int(data[10]) == 1 else False
-                self.ckKeepVvipCrowned = True if int(data[11]) == 1 else False
-                self.ckKeepBigFishCrowned = True if int(data[12]) == 1 else False
-                self.lastRodPosition = int(data[13]) - 1
+                self.ckSellFish = False
+                self.lastRodPosition = int(data[13]) - 1 if len(data) > 13 else 0
         except:
             return
 
     def storeSettings(self):
         with open(SETTINGS_PATH, 'wb') as f:
-            data = f"""{int(self.ckSellFish)}
-            {int(self.ckKeepWhite)}
-            {int(self.ckKeepGreen)}
-            {int(self.ckKeepBlue)}
-            {int(self.ckKeepPurple)}
-            {int(self.ckKeepVvip)}
-            {int(self.ckKeepBigFish)}
-            {int(self.ckKeepWhiteCrowned)}
-            {int(self.ckKeepGreenCrowned)}
-            {int(self.ckKeepBlueCrowned)}
-            {int(self.ckKeepPurpleCrowned)}
-            {int(self.ckKeepVvipCrowned)}
-            {int(self.ckKeepBigFishCrowned)}
+            data = f"""0
+            0
+            0
+            0
+            0
+            0
+            0
+            0
+            0
+            0
+            0
+            0
+            0
             {int(self.rodPosition.get())}"""
             pickle.dump(data, f)
 
@@ -194,6 +182,7 @@ class UI:
             text='Tùy chọn',
             style='W.TButton',
             command=self.onOption,
+            state=DISABLED,
             width=13
         )
         self.optionBut.grid(column=1, columnspan=2, row=3)
@@ -768,7 +757,6 @@ class UI:
                         self.fishInfo.config(text='Câu thất bại')
                     case 9:
                         if previousState == 9:
-                            self.clickService.tapClosePopup()
                             self.imageService.captureScreen()
                             if self.imageService.isCard():
                                 self.clickService.tapOpenCard()
@@ -777,22 +765,17 @@ class UI:
                                 self.clickService.tapOKOpenCard()
                                 time.sleep(self.DELAY)
                             elif self.imageService.isPopupFish():
-                                if self.ckSellFish:
-                                    self.resolveSellFish(self.imageService, isBigFish)
-                                    time.sleep(self.DELAY)
-                                else:
-                                    self.clickService.tapStoreButton()
-                                    time.sleep(self.DELAY)
+                                self.clickService.tapStoreButton()
+                                time.sleep(self.DELAY)
                             elif self.imageService.isOpenningCard():
                                 self.clickService.tapOpenAllCard()
                                 time.sleep(self.DELAY)
-                        elif self.ckSellFish:
-                            self.fishInfo.config(text='Câu thành công')
-                            self.sellFish(self.imageService, isBigFish)
-                            time.sleep(self.DELAY)
+                            elif self.imageService.isPopupAppear():
+                                self.clickService.tapClosePopup()
+                                time.sleep(self.DELAY)
                         else:
                             self.fishInfo.config(text='Câu thành công')
-                            self.clickService.tapStoreButton()
+                            self.storeFish(self.imageService, isBigFish)
                             time.sleep(self.DELAY)
                         previousState = 9
                     case 11:
@@ -839,154 +822,68 @@ class UI:
                 print(e)
             self.onStop()
 
-    def sellFish(self, imageService, isBigFish):
+    def storeFish(self, imageService, isBigFish):
         time.sleep(self.DELAY_LONGER)
         imageService.captureScreen()
 
         wait_start = time.time()
         while self.fishing and not imageService.isPopupFish():
-            if time.time() - wait_start > 10:
+            if time.time() - wait_start > 5:
+                self.clickService.tapStoreButton()
                 return
             if self.imageService.isPopupAppear():
                 self.clickService.tapClosePopup()
+            time.sleep(0.08)
             imageService.captureScreen()
         if not self.fishing:
             return
 
+        # Cho popup ổn định hoạt ảnh mở trước khi trích xuất màu
+        time.sleep(0.15)
+        imageService.captureScreen()
+
         if imageService.isTrash():
             print('trash')
             self.whiteCount += 1
+            self.refreshCounter()
             self.clickService.tapStoreButton()
             return
+
         if imageService.isCard():
             self.clickService.tapOpenCard()
             return
 
-        fishCrownImg = imageService.getFishCrownImg()
         fishBgImg = imageService.getFishBackgroundImg()
-        isCrowned = imageService.isCrowned(fishCrownImg)
-        print(f'\nis crowned {isCrowned}')
+        # Lấy pixel trung tâm vùng 9x9 tránh viền mờ
+        center_pixel = fishBgImg[4][4] if len(fishBgImg) > 4 and len(fishBgImg[0]) > 4 else fishBgImg[0][0]
 
         if isBigFish:
+            print('big fish')
             self.bigCount += 1
-            if (self.ckKeepBigFishCrowned and isCrowned) or (self.ckKeepBigFish and not isCrowned):
-                self.clickService.tapStoreButton()
-                return
-            self.onSell(True)
-            return
-
-        if imageService.isVvipType(fishBgImg):
+        elif imageService.isVvipType(fishBgImg):
             print('vvip')
             self.vvipCount += 1
-            if (self.ckKeepVvipCrowned and isCrowned) or (self.ckKeepVvip and not isCrowned):
-                self.clickService.tapStoreButton()
-                return
-            self.onSell(True)
-            return
-
-        if imageService.isPurpleType(fishBgImg):
+        elif imageService._colorMatch(center_pixel, imageService.PURPLE_ARRAY, tol=20):
             print('purple')
             self.purpleCount += 1
-            if (self.ckKeepPurpleCrowned and isCrowned) or (self.ckKeepPurple and not isCrowned):
-                self.clickService.tapStoreButton()
-                return
-            self.onSell(True)
-            return
-
-        if imageService.isBlueType(fishBgImg):
+        elif imageService._colorMatch(center_pixel, imageService.BLUE_ARRAY, tol=20):
             print('blue')
             self.blueCount += 1
-            if (self.ckKeepBlueCrowned and isCrowned) or (self.ckKeepBlue and not isCrowned):
-                self.clickService.tapStoreButton()
-                return
-            self.onSell(isCrowned)
-            return
-
-        if imageService.isGreenType(fishBgImg):
+        elif imageService._colorMatch(center_pixel, imageService.GREEN_ARRAY, tol=20):
             print('green')
             self.greenCount += 1
-            if (self.ckKeepGreenCrowned and isCrowned) or (self.ckKeepGreen and not isCrowned):
-                self.clickService.tapStoreButton()
-                return
-            self.onSell(isCrowned)
-            return
-
-        if imageService.isWhiteType(fishBgImg):
+        else:
+            # Mặc định cá trắng (cá thường), đảm bảo mọi cá câu được đều được tính vào bộ đếm
             print('white')
             self.whiteCount += 1
-            if (self.ckKeepWhiteCrowned and isCrowned) or (self.ckKeepWhite and not isCrowned):
-                self.clickService.tapStoreButton()
-                return
-            self.onSell(isCrowned)
-            return
+
+        self.refreshCounter()
+        self.clickService.tapStoreButton()
 
     def solveProblem(self):
         self.imageService.captureScreen()
         if self.imageService.isPopupAppear():
             self.clickService.tapClosePopup()
-
-    def resolveSellFish(self, imageService, isBigFish):
-        if imageService.isTrash():
-            print('recheck trash')
-            self.clickService.tapStoreButton()
-            return
-        if imageService.isCard():
-            self.clickService.tapOpenCard()
-            return
-
-        fishCrownImg = imageService.getFishCrownImg()
-        fishBgImg = imageService.getFishBackgroundImg()
-        isCrowned = imageService.isCrowned(fishCrownImg)
-
-        if isBigFish:
-            if (self.ckKeepBigFishCrowned and isCrowned) or self.ckKeepBigFish:
-                self.clickService.tapStoreButton()
-                return
-            self.onSell(True)
-            return
-
-        if imageService.isVvipType(fishBgImg):
-            if (self.ckKeepVvipCrowned and isCrowned) or self.ckKeepVvip:
-                self.clickService.tapStoreButton()
-                return
-            self.onSell(True)
-            return
-
-        if imageService.isPurpleType(fishBgImg):
-            if (self.ckKeepPurpleCrowned and isCrowned) or self.ckKeepPurple:
-                self.clickService.tapStoreButton()
-                return
-            self.onSell(True)
-            return
-
-        if imageService.isBlueType(fishBgImg):
-            if (self.ckKeepBlueCrowned and isCrowned) or self.ckKeepBlue:
-                self.clickService.tapStoreButton()
-                return
-            self.onSell(isCrowned)
-            return
-
-        if imageService.isGreenType(fishBgImg):
-            if (self.ckKeepGreenCrowned and isCrowned) or self.ckKeepGreen:
-                self.clickService.tapStoreButton()
-                return
-            self.onSell(isCrowned)
-            return
-
-        if imageService.isWhiteType(fishBgImg):
-            if (self.ckKeepWhiteCrowned and isCrowned) or self.ckKeepWhite:
-                self.clickService.tapStoreButton()
-                return
-            self.onSell(isCrowned)
-            return
-
-    def onSell(self, needConfirm):
-        self.clickService.tapSellButton()
-        if needConfirm:
-            time.sleep(self.DELAY_LONGER)
-            self.clickService.tapOKSellCrowned()
-        time.sleep(self.DELAY_LONGER)
-        self.clickService.tapOKSaleButton()
 
     def onStop(self):
         self.fishing = False
@@ -996,282 +893,13 @@ class UI:
         self.enableBut()
 
     def disablePopupButton(self):
-        self.optionBut.config(state=DISABLED)
         self.shutdownOptionButton.config(state=DISABLED)
 
     def enablePopupButton(self):
-        self.optionBut.config(state=NORMAL)
         self.shutdownOptionButton.config(state=NORMAL)
 
     def onOption(self):
-        if not self.popup:
-            self.disablePopupButton()
-            self.showOptions()
-        else:
-            self.optionsWindow.lift()
-
-    def confirmOption(self):
-        self.ckSellFish = True if self.varSellFish.get() == 1 else False
-        self.ckKeepWhite = True if self.varKeepWhite.get() == 1 else False
-        self.ckKeepGreen = True if self.varKeepGreen.get() == 1 else False
-        self.ckKeepBlue = True if self.varKeepBlue.get() == 1 else False
-        self.ckKeepPurple = True if self.varKeepPurple.get() == 1 else False
-        self.ckKeepVvip = True if self.varKeepVvip.get() == 1 else False
-        self.ckKeepBigFish = True if self.varKeepBigFish.get() == 1 else False
-        self.ckKeepWhiteCrowned = True if self.varKeepWhiteCrowned.get() == 1 else False
-        self.ckKeepGreenCrowned = True if self.varKeepGreenCrowned.get() == 1 else False
-        self.ckKeepBlueCrowned = True if self.varKeepBlueCrowned.get() == 1 else False
-        self.ckKeepPurpleCrowned = True if self.varKeepPurpleCrowned.get() == 1 else False
-        self.ckKeepVvipCrowned = True if self.varKeepVvipCrowned.get() == 1 else False
-        self.ckKeepBigFishCrowned = True if self.varKeepBigFishCrowned.get() == 1 else False
-        self.popup = False
-        self.enablePopupButton()
-        self.optionsWindow.destroy()
-
-    def cancelOption(self):
-        self.popup = False
-        self.enablePopupButton()
-        self.optionsWindow.destroy()
-
-    def onSellFishChange(self):
-        if self.varSellFish.get() == 1:
-            self.checkKeepWhite.config(state=NORMAL)
-            self.checkKeepGreen.config(state=NORMAL)
-            self.checkKeepBlue.config(state=NORMAL)
-            self.checkKeepPurple.config(state=NORMAL)
-            self.checkKeepVvip.config(state=NORMAL)
-            self.checkKeepBigFish.config(state=NORMAL)
-            self.checkKeepWhiteCrowned.config(state=NORMAL)
-            self.checkKeepGreenCrowned.config(state=NORMAL)
-            self.checkKeepBlueCrowned.config(state=NORMAL)
-            self.checkKeepPurpleCrowned.config(state=NORMAL)
-            self.checkKeepVvipCrowned.config(state=NORMAL)
-            self.checkKeepBigFishCrowned.config(state=NORMAL)
-        else:
-            self.checkKeepWhite.config(state=DISABLED)
-            self.checkKeepGreen.config(state=DISABLED)
-            self.checkKeepBlue.config(state=DISABLED)
-            self.checkKeepPurple.config(state=DISABLED)
-            self.checkKeepVvip.config(state=DISABLED)
-            self.checkKeepBigFish.config(state=DISABLED)
-            self.checkKeepWhiteCrowned.config(state=DISABLED)
-            self.checkKeepGreenCrowned.config(state=DISABLED)
-            self.checkKeepBlueCrowned.config(state=DISABLED)
-            self.checkKeepPurpleCrowned.config(state=DISABLED)
-            self.checkKeepVvipCrowned.config(state=DISABLED)
-            self.checkKeepBigFishCrowned.config(state=DISABLED)
-
-    def showOptions(self):
-        self.popup = True
-        self.optionsWindow = tk.Toplevel(self.ControlWindow)
-        self.optionsWindow.resizable(FALSE, FALSE)
-        self.optionsWindow.iconbitmap(ICON_PATH)
-        self.optionsWindow.title('Tùy chọn')
-        self.optionsWindow.geometry('500x420')
-        self.optionsWindow.configure(bg=self.BG_COLOR)
-
-        frame = tk.Frame(self.optionsWindow, bg=self.BG_COLOR)
-        buttonFrame = tk.Frame(self.optionsWindow, bg=self.BG_COLOR)
-
-        Label(
-            frame,
-            text='Tùy chọn bán cá',
-            bg=self.BG_COLOR,
-            fg=self.FG_COLOR,
-            font=('Comic Sans MS', 17, 'bold')
-        ).grid(row=0, sticky=W, pady=5, padx=(20, 0))
-
-        self.varSellFish = IntVar()
-        self.checkSellFish = Checkbutton(
-            frame,
-            text='Bán cá',
-            bg=self.BG_COLOR,
-            fg=self.FG_COLOR,
-            font=('Arial', 14),
-            variable=self.varSellFish,
-            command=self.onSellFishChange
-        )
-        self.checkSellFish.grid(column=0, row=1, sticky=W, padx=(20, 0))
-        if self.ckSellFish:
-            self.checkSellFish.select()
-
-        self.checkCrownLabel = tk.Label(
-            frame,
-            text='Vương miện',
-            bg=self.BG_COLOR,
-            fg=self.FG_COLOR,
-            font=('Arial', 14)
-        )
-        self.checkCrownLabel.grid(column=1, row=2, sticky=W, padx=(20, 0))
-
-        self.varKeepWhite = IntVar()
-        self.checkKeepWhite = Checkbutton(
-            frame,
-            text='Giữ cá trắng',
-            bg=self.BG_COLOR,
-            fg=self.FG_COLOR,
-            font=('Arial', 14),
-            variable=self.varKeepWhite
-        )
-        self.checkKeepWhite.grid(column=0, row=3, sticky=W, padx=(20, 0))
-        if self.ckKeepWhite:
-            self.checkKeepWhite.select()
-
-        self.varKeepWhiteCrowned = IntVar()
-        self.checkKeepWhiteCrowned = Checkbutton(
-            frame,
-            bg=self.BG_COLOR,
-            variable=self.varKeepWhiteCrowned
-        )
-        self.checkKeepWhiteCrowned.grid(column=1, row=3, sticky=W, padx=(20, 0))
-        if self.ckKeepWhiteCrowned:
-            self.checkKeepWhiteCrowned.select()
-
-        self.varKeepGreen = IntVar()
-        self.checkKeepGreen = Checkbutton(
-            frame,
-            text='Giữ cá xanh lá',
-            bg=self.BG_COLOR,
-            fg=self.FG_COLOR,
-            font=('Arial', 14),
-            variable=self.varKeepGreen
-        )
-        self.checkKeepGreen.grid(column=0, row=4, sticky=W, padx=(20, 0))
-        if self.ckKeepGreen:
-            self.checkKeepGreen.select()
-
-        self.varKeepGreenCrowned = IntVar()
-        self.checkKeepGreenCrowned = Checkbutton(
-            frame,
-            bg=self.BG_COLOR,
-            variable=self.varKeepGreenCrowned
-        )
-        self.checkKeepGreenCrowned.grid(column=1, row=4, sticky=W, padx=(20, 0))
-        if self.ckKeepGreenCrowned:
-            self.checkKeepGreenCrowned.select()
-
-        self.varKeepBlue = IntVar()
-        self.checkKeepBlue = Checkbutton(
-            frame,
-            text='Giữ cá xanh dương',
-            bg=self.BG_COLOR,
-            fg=self.FG_COLOR,
-            font=('Arial', 14),
-            variable=self.varKeepBlue
-        )
-        self.checkKeepBlue.grid(column=0, row=5, sticky=W, padx=(20, 0))
-        if self.ckKeepBlue:
-            self.checkKeepBlue.select()
-
-        self.varKeepBlueCrowned = IntVar()
-        self.checkKeepBlueCrowned = Checkbutton(
-            frame,
-            bg=self.BG_COLOR,
-            variable=self.varKeepBlueCrowned
-        )
-        self.checkKeepBlueCrowned.grid(column=1, row=5, sticky=W, padx=(20, 0))
-        if self.ckKeepBlueCrowned:
-            self.checkKeepBlueCrowned.select()
-
-        self.varKeepPurple = IntVar()
-        self.checkKeepPurple = Checkbutton(
-            frame,
-            text='Giữ cá tím',
-            bg=self.BG_COLOR,
-            fg=self.FG_COLOR,
-            font=('Arial', 14),
-            variable=self.varKeepPurple
-        )
-        self.checkKeepPurple.grid(column=0, row=6, sticky=W, padx=(20, 0))
-        if self.ckKeepPurple:
-            self.checkKeepPurple.select()
-
-        self.varKeepPurpleCrowned = IntVar()
-        self.checkKeepPurpleCrowned = Checkbutton(
-            frame,
-            bg=self.BG_COLOR,
-            variable=self.varKeepPurpleCrowned
-        )
-        self.checkKeepPurpleCrowned.grid(column=1, row=6, sticky=W, padx=(20, 0))
-        if self.ckKeepPurpleCrowned:
-            self.checkKeepPurpleCrowned.select()
-
-        self.varKeepVvip = IntVar()
-        self.checkKeepVvip = Checkbutton(
-            frame,
-            text='Giữ cá vvip',
-            bg=self.BG_COLOR,
-            fg=self.FG_COLOR,
-            font=('Arial', 14),
-            variable=self.varKeepVvip
-        )
-        self.checkKeepVvip.grid(column=0, row=7, sticky=W, padx=(20, 0))
-        if self.ckKeepVvip:
-            self.checkKeepVvip.select()
-
-        self.varKeepVvipCrowned = IntVar()
-        self.checkKeepVvipCrowned = Checkbutton(
-            frame,
-            bg=self.BG_COLOR,
-            variable=self.varKeepVvipCrowned
-        )
-        self.checkKeepVvipCrowned.grid(column=1, row=7, sticky=W, padx=(20, 0))
-        if self.ckKeepVvipCrowned:
-            self.checkKeepVvipCrowned.select()
-
-        self.varKeepBigFish = IntVar()
-        self.checkKeepBigFish = Checkbutton(
-            frame,
-            text='Giữ cá siêu to khổng lồ',
-            bg=self.BG_COLOR,
-            fg=self.FG_COLOR,
-            font=('Arial', 14),
-            variable=self.varKeepBigFish
-        )
-        self.checkKeepBigFish.grid(column=0, row=8, sticky=W, padx=(20, 0))
-        if self.ckKeepBigFish:
-            self.checkKeepBigFish.select()
-
-        self.varKeepBigFishCrowned = IntVar()
-        self.checkKeepBigFishCrowned = Checkbutton(
-            frame,
-            bg=self.BG_COLOR,
-            variable=self.varKeepBigFishCrowned
-        )
-        self.checkKeepBigFishCrowned.grid(column=1, row=8, sticky=W, padx=(20, 0))
-        if self.ckKeepBigFishCrowned:
-            self.checkKeepBigFishCrowned.select()
-
-        self.onSellFishChange()
-
-        ttk.Style().configure(
-            'W.TButton',
-            font=('Comic Sans MS', 12, 'bold'),
-            foreground=self.FG_COLOR
-        )
-
-        confimBut = ttk.Button(
-            buttonFrame,
-            text='OK',
-            style='W.TButton',
-            command=self.confirmOption
-        )
-        confimBut.grid(column=1, row=9, sticky=W, pady=20, padx=7)
-
-        cancelBut = ttk.Button(
-            buttonFrame,
-            text='Hủy',
-            style='W.TButton',
-            command=self.cancelOption
-        )
-        cancelBut.grid(column=0, row=9, sticky=E, pady=20, padx=7)
-
-        frame.pack()
-        buttonFrame.pack()
-
-        self.optionsWindow.protocol('WM_DELETE_WINDOW', self.cancelOption)
-        self.optionsWindow.grab_set()
-        self.optionsWindow.mainloop()
+        pass
 
     def refreshCounter(self):
         self.successCounter.config(text=f'Thành công  {str(self.successCount)}')
