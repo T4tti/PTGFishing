@@ -222,12 +222,8 @@ impl WinCapture {
             .or_else(|| find_render_child(hwnd));
 
         let scale_rate = get_window_scale();
-        let (win_width, win_height) = Self::initial_window_size(
-            hwnd,
-            render_hwnd,
-            emu_type,
-            scale_rate,
-        );
+        let (win_width, win_height) =
+            Self::initial_window_size(hwnd, render_hwnd, emu_type, scale_rate);
 
         Ok(Self {
             hwnd,
@@ -272,10 +268,7 @@ impl WinCapture {
     }
 
     pub fn window_size(&self) -> (u32, u32) {
-        (
-            self.win_width.max(1) as u32,
-            self.win_height.max(1) as u32,
-        )
+        (self.win_width.max(1) as u32, self.win_height.max(1) as u32)
     }
 
     pub fn capture_screen_raw(&mut self) -> Result<BgrFrame, WinError> {

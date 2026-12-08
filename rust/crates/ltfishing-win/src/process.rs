@@ -12,7 +12,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
     GetWindowThreadProcessId, IsWindowVisible,
 };
 use winreg::enums::{HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE};
-use winreg::{HKEY, RegKey};
+use winreg::{RegKey, HKEY};
 
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 
@@ -446,14 +446,12 @@ pub fn resolve_headless_pid(inv: &EmuInventory, emu_name: &str) -> Option<u32> {
 
 pub fn is_device_locked() -> bool {
     let mut sys = System::new();
-    sys.refresh_processes_specifics(
-        ProcessesToUpdate::All,
-        true,
-        ProcessRefreshKind::nothing(),
-    );
-    sys.processes()
-        .values()
-        .any(|p| p.name().to_string_lossy().eq_ignore_ascii_case("logonui.exe"))
+    sys.refresh_processes_specifics(ProcessesToUpdate::All, true, ProcessRefreshKind::nothing());
+    sys.processes().values().any(|p| {
+        p.name()
+            .to_string_lossy()
+            .eq_ignore_ascii_case("logonui.exe")
+    })
 }
 
 #[cfg(test)]

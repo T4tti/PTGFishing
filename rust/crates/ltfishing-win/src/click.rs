@@ -182,8 +182,8 @@ impl WinClicker {
     }
 
     pub fn click_action(&mut self, action: ClickAction) -> Result<(), WinError> {
-        let pt = action_point(action)
-            .ok_or_else(|| WinError::InvalidAction(format!("{action:?}")))?;
+        let pt =
+            action_point(action).ok_or_else(|| WinError::InvalidAction(format!("{action:?}")))?;
         self.click_logical(pt.x, pt.y)
     }
 }

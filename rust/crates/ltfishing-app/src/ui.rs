@@ -243,9 +243,8 @@ impl LtFishingApp {
 
         thread::spawn(move || {
             let result = (|| -> Result<(u32, WinEmulatorBackend), String> {
-                let pid = pid_opt.ok_or_else(|| {
-                    format!("Không tìm thấy tiến trình Headless cho {emu_name}")
-                })?;
+                let pid = pid_opt
+                    .ok_or_else(|| format!("Không tìm thấy tiến trình Headless cho {emu_name}"))?;
                 let process = ProcessHandle::open_read(pid).map_err(|e| e.to_string())?;
                 let capture =
                     WinCapture::new(entry.as_ref(), &emu_name).map_err(|e| e.to_string())?;
