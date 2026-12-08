@@ -3,6 +3,19 @@ name = "ltfishing-app"
 version.workspace = true
 edition.workspace = true
 
+[[bin]]
+name = "LTFishing"
+path = "src/main.rs"
+
 [dependencies]
 ltfishing-core = { path = "../ltfishing-core" }
 ltfishing-win = { path = "../ltfishing-win" }
+serde_json.workspace = true
+ureq.workspace = true
+eframe.workspace = true
+egui.workspace = true
+ico.workspace = true
+windows.workspace = true
+
+[build-dependencies]
+winresource.workspace = true

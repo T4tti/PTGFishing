@@ -2,13 +2,13 @@ use std::ffi::c_void;
 use std::mem::size_of;
 
 use ltfishing_core::fsm::{OFFSET_FISH_STATE, OFFSET_ROD};
-use ltfishing_core::pattern::{scan_regions_chunked, MemoryReader, MemoryRegion, DEFAULT_CHUNK_SIZE};
+use ltfishing_core::pattern::{
+    scan_regions_chunked, MemoryReader, MemoryRegion, DEFAULT_CHUNK_SIZE,
+};
 use windows::Win32::Foundation::{CloseHandle, HANDLE};
 use windows::Win32::System::Diagnostics::Debug::ReadProcessMemory;
 use windows::Win32::System::Memory::{VirtualQueryEx, MEMORY_BASIC_INFORMATION};
-use windows::Win32::System::Threading::{
-    OpenProcess, PROCESS_QUERY_INFORMATION, PROCESS_VM_READ,
-};
+use windows::Win32::System::Threading::{OpenProcess, PROCESS_QUERY_INFORMATION, PROCESS_VM_READ};
 
 use crate::error::WinError;
 
@@ -66,6 +66,9 @@ pub struct ProcessHandle {
     scan_buf: Vec<u8>,
 }
 
+// SAFETY: Win32 process handles are process-wide and safe to transfer across threads when owned exclusively.
+unsafe impl Send for ProcessHandle {}
+
 impl Drop for ProcessHandle {
     fn drop(&mut self) {
         if !self.handle.is_invalid() {
@@ -78,8 +81,9 @@ impl Drop for ProcessHandle {
 impl ProcessHandle {
     pub fn open_read(pid: u32) -> Result<Self, WinError> {
         // SAFETY: `OpenProcess` is a standard Win32 call; we check its `Result` before storing `HANDLE`.
-        let handle = unsafe { OpenProcess(PROCESS_VM_READ | PROCESS_QUERY_INFORMATION, false, pid) }
-            .map_err(|source| WinError::OpenProcessFailed { pid, source })?;
+        let handle =
+            unsafe { OpenProcess(PROCESS_VM_READ | PROCESS_QUERY_INFORMATION, false, pid) }
+                .map_err(|source| WinError::OpenProcessFailed { pid, source })?;
         if handle.is_invalid() {
             return Err(WinError::OpenProcessFailed {
                 pid,
