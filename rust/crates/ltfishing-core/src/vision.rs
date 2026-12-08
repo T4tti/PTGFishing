@@ -227,13 +227,11 @@ impl BgrFrame {
     }
 
     pub fn is_crowned(&self) -> bool {
-        self.data.chunks_exact(3).any(|px| {
-            color_match(
-                BgrColor([px[0], px[1], px[2]]),
-                CROWN_ARRAY,
-                COLOR_TOLERANCE,
-            )
-        })
+        self.data
+            .as_chunks::<3>()
+            .0
+            .iter()
+            .any(|&px| color_match(BgrColor(px), CROWN_ARRAY, COLOR_TOLERANCE))
     }
 
     pub fn is_in_closeable_screen(&self) -> bool {
