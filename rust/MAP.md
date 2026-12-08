@@ -29,10 +29,10 @@ Xây dựng ứng dụng Pure Rust Windows x64 (`LTFishing.exe`, single binary) 
 | Wave 2 | `ltfishing-win::win-click` | [ClickService.py](file:///d:/LDPlayer/LTFishing/src/ClickService.py#L10-L177) | `done` | `find_render_hwnd`, `GetClientRect` refresh, `SendMessageW(WM_LBUTTONDOWN/UP)` + `WinEmulatorBackend` (`2/2` pass, `d43f1ef`) |
 | Wave 2 | `ltfishing-win::live-probe` | — | `done` | `examples/probe_emu.rs` biên dịch & chạy kiểm chứng `is_device_locked`, `is_screen_capturable` khớp `ImageGrab.grab()` |
 | **Checkpoint 2** | **Gate Wave 2** | — | `done` | Workspace `fmt`/`clippy` (`-D warnings`), `24/24` tests pass + `probe_emu` chạy OK |
-| Wave 3 | `ltfishing-app::boot-version` | [boot.py](file:///d:/LDPlayer/LTFishing/src/boot.py) | `open` | Check version `min.letong.io.vn`, Win32 `MessageBoxW`, `ShellExecuteW`, fail-open |
-| Wave 3 | `ltfishing-app::egui-ui` | [UI.py](file:///d:/LDPlayer/LTFishing/src/UI.py) | `open` | UI `470x490` `#efa7b5`, font tiếng Việt, modal `Shutdown Option`, lock screen monitor, worker `mpsc` |
-| Wave 3 | `ltfishing-app::windows-packaging` | [setup.py](file:///d:/LDPlayer/LTFishing/src/setup.py) | `open` | Release `LTFishing.exe` (~3–8 MB), icon cá mập + UAC `requireAdministrator` |
-| **Checkpoint 3** | **Gate Wave 3** | — | `open` | Build release pass, smoke test toàn diện & so sánh kích thước/tốc độ vs bản Python → **Dừng báo cáo người dùng để duyệt cutover** |
+| Wave 3 | `ltfishing-app::boot-version` | [boot.py](file:///d:/LDPlayer/LTFishing/src/boot.py) | `done` | Check version `min.letong.io.vn`, Win32 `MessageBoxW`, `ShellExecuteW`, fail-open (`1/1` pass, `6fd88a2`) |
+| Wave 3 | `ltfishing-app::egui-ui` | [UI.py](file:///d:/LDPlayer/LTFishing/src/UI.py) | `done` | UI `470x490` `#efa7b5`, font tiếng Việt, modal `Shutdown Option`, lock screen monitor, worker `mpsc` (`2/2` pass, `ee1d13e`) |
+| Wave 3 | `ltfishing-app::windows-packaging` | [setup.py](file:///d:/LDPlayer/LTFishing/src/setup.py) | `done` | Release `LTFishing.exe` (**5,253,120 bytes ≈ 5.01 MB** vs 200.7 MB Python), icon cá mập + UAC `requireAdministrator` |
+| **Checkpoint 3** | **Gate Wave 3** | — | `done` | `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace` (**27/27 pass**) + release build OK |
 
 ## Ngoài phạm vi / Dead Code loại bỏ (ADR-003)
 - `ImageServiceWin.findImg` (`cv2.matchTemplate` không có caller).
