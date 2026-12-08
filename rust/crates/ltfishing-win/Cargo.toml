@@ -5,3 +5,7 @@ edition.workspace = true
 
 [dependencies]
 ltfishing-core = { path = "../ltfishing-core" }
+thiserror.workspace = true
+sysinfo.workspace = true
+winreg.workspace = true
+windows.workspace = true
