@@ -1,0 +1,35 @@
+{
+  "offset_balo": 238,
+  "cases": [
+    {
+      "name": "match_at_zero",
+      "base_addr": 4096,
+      "data_hex": "2041cdcc4c3e1122334455660000aabb",
+      "expected": [
+        4334
+      ]
+    },
+    {
+      "name": "near_miss_then_match",
+      "base_addr": 131072,
+      "data_hex": "2041cdcc4c3e0000000000000001ffffffff2041cdcc4c3edeadbeef01020000",
+      "expected": [
+        131328
+      ]
+    },
+    {
+      "name": "overlapping_prefix",
+      "base_addr": 20480,
+      "data_hex": "2041cdcc4c3e2041cdcc4c3e00009999999999990000",
+      "expected": [
+        20718
+      ]
+    },
+    {
+      "name": "too_short",
+      "base_addr": 0,
+      "data_hex": "2041cdcc4c3e0000",
+      "expected": []
+    }
+  ]
+}

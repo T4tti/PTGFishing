@@ -1,0 +1,972 @@
+{
+  "crop_cases": [
+    {
+      "frame_w": 1280,
+      "frame_h": 720,
+      "x": 1200,
+      "y": 170,
+      "w": 9,
+      "h": 9,
+      "out_w": 9,
+      "out_h": 9,
+      "top_left_bgr": [
+        64,
+        170,
+        176
+      ],
+      "bottom_right_bgr": [
+        64,
+        178,
+        184
+      ]
+    },
+    {
+      "frame_w": 1280,
+      "frame_h": 720,
+      "x": 1024,
+      "y": 262,
+      "w": 9,
+      "h": 9,
+      "out_w": 9,
+      "out_h": 9,
+      "top_left_bgr": [
+        65,
+        6,
+        0
+      ],
+      "bottom_right_bgr": [
+        65,
+        14,
+        8
+      ]
+    },
+    {
+      "frame_w": 1280,
+      "frame_h": 720,
+      "x": 1064,
+      "y": 434,
+      "w": 1,
+      "h": 1,
+      "out_w": 1,
+      "out_h": 1,
+      "top_left_bgr": [
+        65,
+        178,
+        40
+      ],
+      "bottom_right_bgr": [
+        65,
+        178,
+        40
+      ]
+    },
+    {
+      "frame_w": 1280,
+      "frame_h": 720,
+      "x": 1213,
+      "y": 390,
+      "w": 9,
+      "h": 9,
+      "out_w": 9,
+      "out_h": 9,
+      "top_left_bgr": [
+        65,
+        134,
+        189
+      ],
+      "bottom_right_bgr": [
+        65,
+        142,
+        197
+      ]
+    },
+    {
+      "frame_w": 1280,
+      "frame_h": 720,
+      "x": 950,
+      "y": 560,
+      "w": 9,
+      "h": 9,
+      "out_w": 9,
+      "out_h": 9,
+      "top_left_bgr": [
+        50,
+        48,
+        182
+      ],
+      "bottom_right_bgr": [
+        50,
+        56,
+        190
+      ]
+    },
+    {
+      "frame_w": 1280,
+      "frame_h": 720,
+      "x": 1105,
+      "y": 560,
+      "w": 9,
+      "h": 9,
+      "out_w": 9,
+      "out_h": 9,
+      "top_left_bgr": [
+        66,
+        48,
+        81
+      ],
+      "bottom_right_bgr": [
+        66,
+        56,
+        89
+      ]
+    },
+    {
+      "frame_w": 1280,
+      "frame_h": 720,
+      "x": 217,
+      "y": 659,
+      "w": 1,
+      "h": 1,
+      "out_w": 1,
+      "out_h": 1,
+      "top_left_bgr": [
+        2,
+        147,
+        217
+      ],
+      "bottom_right_bgr": [
+        2,
+        147,
+        217
+      ]
+    },
+    {
+      "frame_w": 960,
+      "frame_h": 540,
+      "x": 1200,
+      "y": 170,
+      "w": 9,
+      "h": 9,
+      "out_w": 7,
+      "out_h": 7,
+      "top_left_bgr": [
+        48,
+        128,
+        132
+      ],
+      "bottom_right_bgr": [
+        48,
+        134,
+        138
+      ]
+    },
+    {
+      "frame_w": 960,
+      "frame_h": 540,
+      "x": 1024,
+      "y": 262,
+      "w": 9,
+      "h": 9,
+      "out_w": 7,
+      "out_h": 7,
+      "top_left_bgr": [
+        48,
+        197,
+        0
+      ],
+      "bottom_right_bgr": [
+        48,
+        203,
+        6
+      ]
+    },
+    {
+      "frame_w": 960,
+      "frame_h": 540,
+      "x": 1064,
+      "y": 434,
+      "w": 1,
+      "h": 1,
+      "out_w": 1,
+      "out_h": 1,
+      "top_left_bgr": [
+        49,
+        70,
+        30
+      ],
+      "bottom_right_bgr": [
+        49,
+        70,
+        30
+      ]
+    },
+    {
+      "frame_w": 960,
+      "frame_h": 540,
+      "x": 1213,
+      "y": 390,
+      "w": 9,
+      "h": 9,
+      "out_w": 7,
+      "out_h": 7,
+      "top_left_bgr": [
+        49,
+        37,
+        142
+      ],
+      "bottom_right_bgr": [
+        49,
+        43,
+        148
+      ]
+    },
+    {
+      "frame_w": 960,
+      "frame_h": 540,
+      "x": 950,
+      "y": 560,
+      "w": 9,
+      "h": 9,
+      "out_w": 7,
+      "out_h": 7,
+      "top_left_bgr": [
+        33,
+        164,
+        201
+      ],
+      "bottom_right_bgr": [
+        33,
+        170,
+        207
+      ]
+    },
+    {
+      "frame_w": 960,
+      "frame_h": 540,
+      "x": 1105,
+      "y": 560,
+      "w": 9,
+      "h": 9,
+      "out_w": 7,
+      "out_h": 7,
+      "top_left_bgr": [
+        49,
+        164,
+        61
+      ],
+      "bottom_right_bgr": [
+        49,
+        170,
+        67
+      ]
+    },
+    {
+      "frame_w": 960,
+      "frame_h": 540,
+      "x": 217,
+      "y": 659,
+      "w": 1,
+      "h": 1,
+      "out_w": 1,
+      "out_h": 1,
+      "top_left_bgr": [
+        1,
+        239,
+        163
+      ],
+      "bottom_right_bgr": [
+        1,
+        239,
+        163
+      ]
+    },
+    {
+      "frame_w": 1281,
+      "frame_h": 721,
+      "x": 1200,
+      "y": 170,
+      "w": 9,
+      "h": 9,
+      "out_w": 10,
+      "out_h": 10,
+      "top_left_bgr": [
+        64,
+        171,
+        177
+      ],
+      "bottom_right_bgr": [
+        64,
+        180,
+        186
+      ]
+    },
+    {
+      "frame_w": 1281,
+      "frame_h": 721,
+      "x": 1024,
+      "y": 262,
+      "w": 9,
+      "h": 9,
+      "out_w": 10,
+      "out_h": 10,
+      "top_left_bgr": [
+        65,
+        7,
+        1
+      ],
+      "bottom_right_bgr": [
+        65,
+        16,
+        10
+      ]
+    },
+    {
+      "frame_w": 1281,
+      "frame_h": 721,
+      "x": 1064,
+      "y": 434,
+      "w": 1,
+      "h": 1,
+      "out_w": 2,
+      "out_h": 2,
+      "top_left_bgr": [
+        65,
+        179,
+        41
+      ],
+      "bottom_right_bgr": [
+        65,
+        180,
+        42
+      ]
+    },
+    {
+      "frame_w": 1281,
+      "frame_h": 721,
+      "x": 1213,
+      "y": 390,
+      "w": 9,
+      "h": 9,
+      "out_w": 10,
+      "out_h": 10,
+      "top_left_bgr": [
+        65,
+        135,
+        190
+      ],
+      "bottom_right_bgr": [
+        65,
+        144,
+        199
+      ]
+    },
+    {
+      "frame_w": 1281,
+      "frame_h": 721,
+      "x": 950,
+      "y": 560,
+      "w": 9,
+      "h": 9,
+      "out_w": 10,
+      "out_h": 10,
+      "top_left_bgr": [
+        50,
+        49,
+        183
+      ],
+      "bottom_right_bgr": [
+        50,
+        58,
+        192
+      ]
+    },
+    {
+      "frame_w": 1281,
+      "frame_h": 721,
+      "x": 1105,
+      "y": 560,
+      "w": 9,
+      "h": 9,
+      "out_w": 10,
+      "out_h": 10,
+      "top_left_bgr": [
+        66,
+        49,
+        82
+      ],
+      "bottom_right_bgr": [
+        66,
+        58,
+        91
+      ]
+    },
+    {
+      "frame_w": 1281,
+      "frame_h": 721,
+      "x": 217,
+      "y": 659,
+      "w": 1,
+      "h": 1,
+      "out_w": 2,
+      "out_h": 2,
+      "top_left_bgr": [
+        2,
+        148,
+        218
+      ],
+      "bottom_right_bgr": [
+        2,
+        149,
+        219
+      ]
+    },
+    {
+      "frame_w": 640,
+      "frame_h": 360,
+      "x": 1200,
+      "y": 170,
+      "w": 9,
+      "h": 9,
+      "out_w": 5,
+      "out_h": 5,
+      "top_left_bgr": [
+        32,
+        85,
+        88
+      ],
+      "bottom_right_bgr": [
+        32,
+        89,
+        92
+      ]
+    },
+    {
+      "frame_w": 640,
+      "frame_h": 360,
+      "x": 1024,
+      "y": 262,
+      "w": 9,
+      "h": 9,
+      "out_w": 5,
+      "out_h": 5,
+      "top_left_bgr": [
+        32,
+        131,
+        0
+      ],
+      "bottom_right_bgr": [
+        32,
+        135,
+        4
+      ]
+    },
+    {
+      "frame_w": 640,
+      "frame_h": 360,
+      "x": 1064,
+      "y": 434,
+      "w": 1,
+      "h": 1,
+      "out_w": 1,
+      "out_h": 1,
+      "top_left_bgr": [
+        32,
+        217,
+        20
+      ],
+      "bottom_right_bgr": [
+        32,
+        217,
+        20
+      ]
+    },
+    {
+      "frame_w": 640,
+      "frame_h": 360,
+      "x": 1213,
+      "y": 390,
+      "w": 9,
+      "h": 9,
+      "out_w": 5,
+      "out_h": 5,
+      "top_left_bgr": [
+        32,
+        195,
+        95
+      ],
+      "bottom_right_bgr": [
+        32,
+        199,
+        99
+      ]
+    },
+    {
+      "frame_w": 640,
+      "frame_h": 360,
+      "x": 950,
+      "y": 560,
+      "w": 9,
+      "h": 9,
+      "out_w": 5,
+      "out_h": 5,
+      "top_left_bgr": [
+        17,
+        24,
+        219
+      ],
+      "bottom_right_bgr": [
+        17,
+        28,
+        223
+      ]
+    },
+    {
+      "frame_w": 640,
+      "frame_h": 360,
+      "x": 1105,
+      "y": 560,
+      "w": 9,
+      "h": 9,
+      "out_w": 5,
+      "out_h": 5,
+      "top_left_bgr": [
+        33,
+        24,
+        41
+      ],
+      "bottom_right_bgr": [
+        33,
+        28,
+        45
+      ]
+    },
+    {
+      "frame_w": 640,
+      "frame_h": 360,
+      "x": 217,
+      "y": 659,
+      "w": 1,
+      "h": 1,
+      "out_w": 1,
+      "out_h": 1,
+      "top_left_bgr": [
+        1,
+        74,
+        109
+      ],
+      "bottom_right_bgr": [
+        1,
+        74,
+        109
+      ]
+    }
+  ],
+  "predicate_cases": [
+    {
+      "name": "all_false_black",
+      "frame_w": 1280,
+      "frame_h": 720,
+      "patches": [],
+      "expected": {
+        "is_popup_fish": false,
+        "is_white_type": false,
+        "is_green_type": false,
+        "is_blue_type": false,
+        "is_purple_type": false,
+        "is_vvip_type": false,
+        "is_crowned": false,
+        "is_in_closeable_result": false,
+        "is_popup_appear": false,
+        "is_trash": true,
+        "is_card": false,
+        "is_opening_card": true,
+        "is_balo_appear": false
+      }
+    },
+    {
+      "name": "popup_fish_white_and_crown",
+      "frame_w": 1280,
+      "frame_h": 720,
+      "patches": [
+        {
+          "x": 1200,
+          "y": 170,
+          "w": 9,
+          "h": 9,
+          "bgr": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "x": 1064,
+          "y": 434,
+          "w": 1,
+          "h": 1,
+          "bgr": [
+            230,
+            240,
+            248
+          ]
+        },
+        {
+          "x": 1024,
+          "y": 262,
+          "w": 9,
+          "h": 9,
+          "bgr": [
+            197,
+            224,
+            228
+          ]
+        },
+        {
+          "x": 1035,
+          "y": 154,
+          "w": 2,
+          "h": 2,
+          "bgr": [
+            24,
+            189,
+            241
+          ]
+        }
+      ],
+      "expected": {
+        "is_popup_fish": true,
+        "is_white_type": true,
+        "is_green_type": false,
+        "is_blue_type": false,
+        "is_purple_type": false,
+        "is_vvip_type": false,
+        "is_crowned": true,
+        "is_in_closeable_result": false,
+        "is_popup_appear": false,
+        "is_trash": false,
+        "is_card": false,
+        "is_opening_card": true,
+        "is_balo_appear": false
+      }
+    },
+    {
+      "name": "green_fish_within_tolerance",
+      "frame_w": 1280,
+      "frame_h": 720,
+      "patches": [
+        {
+          "x": 1200,
+          "y": 170,
+          "w": 9,
+          "h": 9,
+          "bgr": [
+            252,
+            251,
+            255
+          ]
+        },
+        {
+          "x": 1064,
+          "y": 434,
+          "w": 1,
+          "h": 1,
+          "bgr": [
+            230,
+            240,
+            248
+          ]
+        },
+        {
+          "x": 1024,
+          "y": 262,
+          "w": 9,
+          "h": 9,
+          "bgr": [
+            105,
+            225,
+            165
+          ]
+        }
+      ],
+      "expected": {
+        "is_popup_fish": true,
+        "is_white_type": false,
+        "is_green_type": true,
+        "is_blue_type": false,
+        "is_purple_type": false,
+        "is_vvip_type": false,
+        "is_crowned": false,
+        "is_in_closeable_result": false,
+        "is_popup_appear": false,
+        "is_trash": false,
+        "is_card": false,
+        "is_opening_card": true,
+        "is_balo_appear": false
+      }
+    },
+    {
+      "name": "blue_fish_store_tol20",
+      "frame_w": 1280,
+      "frame_h": 720,
+      "patches": [
+        {
+          "x": 1200,
+          "y": 170,
+          "w": 9,
+          "h": 9,
+          "bgr": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "x": 1064,
+          "y": 434,
+          "w": 1,
+          "h": 1,
+          "bgr": [
+            230,
+            240,
+            248
+          ]
+        },
+        {
+          "x": 1024,
+          "y": 262,
+          "w": 9,
+          "h": 9,
+          "bgr": [
+            205,
+            190,
+            95
+          ]
+        }
+      ],
+      "expected": {
+        "is_popup_fish": true,
+        "is_white_type": false,
+        "is_green_type": false,
+        "is_blue_type": false,
+        "is_purple_type": false,
+        "is_vvip_type": false,
+        "is_crowned": false,
+        "is_in_closeable_result": false,
+        "is_popup_appear": false,
+        "is_trash": false,
+        "is_card": false,
+        "is_opening_card": true,
+        "is_balo_appear": false
+      }
+    },
+    {
+      "name": "purple_fish",
+      "frame_w": 1280,
+      "frame_h": 720,
+      "patches": [
+        {
+          "x": 1200,
+          "y": 170,
+          "w": 9,
+          "h": 9,
+          "bgr": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "x": 1064,
+          "y": 434,
+          "w": 1,
+          "h": 1,
+          "bgr": [
+            230,
+            240,
+            248
+          ]
+        },
+        {
+          "x": 1024,
+          "y": 262,
+          "w": 9,
+          "h": 9,
+          "bgr": [
+            232,
+            147,
+            231
+          ]
+        }
+      ],
+      "expected": {
+        "is_popup_fish": true,
+        "is_white_type": false,
+        "is_green_type": false,
+        "is_blue_type": false,
+        "is_purple_type": true,
+        "is_vvip_type": false,
+        "is_crowned": false,
+        "is_in_closeable_result": false,
+        "is_popup_appear": false,
+        "is_trash": false,
+        "is_card": false,
+        "is_opening_card": true,
+        "is_balo_appear": false
+      }
+    },
+    {
+      "name": "vvip_gradient_row0",
+      "frame_w": 1280,
+      "frame_h": 720,
+      "patches": [
+        {
+          "x": 1200,
+          "y": 170,
+          "w": 9,
+          "h": 9,
+          "bgr": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "x": 1064,
+          "y": 434,
+          "w": 1,
+          "h": 1,
+          "bgr": [
+            230,
+            240,
+            248
+          ]
+        },
+        {
+          "x": 1024,
+          "y": 262,
+          "w": 9,
+          "h": 9,
+          "bgr": [
+            180,
+            180,
+            240
+          ]
+        },
+        {
+          "x": 1026,
+          "y": 262,
+          "w": 1,
+          "h": 1,
+          "bgr": [
+            181,
+            180,
+            240
+          ]
+        }
+      ],
+      "expected": {
+        "is_popup_fish": true,
+        "is_white_type": false,
+        "is_green_type": false,
+        "is_blue_type": false,
+        "is_purple_type": false,
+        "is_vvip_type": true,
+        "is_crowned": false,
+        "is_in_closeable_result": false,
+        "is_popup_appear": false,
+        "is_trash": false,
+        "is_card": false,
+        "is_opening_card": true,
+        "is_balo_appear": false
+      }
+    },
+    {
+      "name": "card_and_result_and_balo",
+      "frame_w": 1280,
+      "frame_h": 720,
+      "patches": [
+        {
+          "x": 950,
+          "y": 560,
+          "w": 9,
+          "h": 9,
+          "bgr": [
+            243,
+            197,
+            65
+          ]
+        },
+        {
+          "x": 1105,
+          "y": 560,
+          "w": 9,
+          "h": 9,
+          "bgr": [
+            241,
+            199,
+            63
+          ]
+        },
+        {
+          "x": 680,
+          "y": 603,
+          "w": 9,
+          "h": 9,
+          "bgr": [
+            243,
+            197,
+            65
+          ]
+        },
+        {
+          "x": 580,
+          "y": 545,
+          "w": 1,
+          "h": 1,
+          "bgr": [
+            243,
+            197,
+            65
+          ]
+        },
+        {
+          "x": 217,
+          "y": 659,
+          "w": 1,
+          "h": 1,
+          "bgr": [
+            243,
+            197,
+            65
+          ]
+        },
+        {
+          "x": 1213,
+          "y": 390,
+          "w": 9,
+          "h": 9,
+          "bgr": [
+            66,
+            65,
+            228
+          ]
+        }
+      ],
+      "expected": {
+        "is_popup_fish": false,
+        "is_white_type": false,
+        "is_green_type": false,
+        "is_blue_type": false,
+        "is_purple_type": false,
+        "is_vvip_type": false,
+        "is_crowned": false,
+        "is_in_closeable_result": true,
+        "is_popup_appear": true,
+        "is_trash": true,
+        "is_card": true,
+        "is_opening_card": false,
+        "is_balo_appear": true
+      }
+    }
+  ]
+}

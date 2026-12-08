@@ -1,0 +1,75 @@
+{
+  "version_cases": [
+    {
+      "current": "3.1.0",
+      "latest": "3.1.0",
+      "expected": false
+    },
+    {
+      "current": "3.1.0",
+      "latest": "3.2.0",
+      "expected": true
+    },
+    {
+      "current": "3.1.0",
+      "latest": "3.1.1",
+      "expected": true
+    },
+    {
+      "current": "3.1.0",
+      "latest": "2.9.9",
+      "expected": false
+    },
+    {
+      "current": "3.1.0",
+      "latest": "3.10.0",
+      "expected": true
+    },
+    {
+      "current": "3.1.0",
+      "latest": "3.0.99",
+      "expected": false
+    }
+  ],
+  "envelopes": [
+    {
+      "envelope": {
+        "data": "4dVD08dNN09cmlUbOZLWdXWDxExSOkt4eOEGupb6xp2gWTLRLRPE2OB+pkQhnNpCuF2hfr2UONLAZ/EblFX1hUM=",
+        "privateKey": "SL4F/0iBgsNilqbcIXWl+4wPWAcTYfFvDP9kxcRB8yitZdR21MjnEtMRhVymk3GDmlA3UY0Nup4h/EuwPS9LKRoqKQ9Ry5ipG+/03reHeg2VziI3MPNwgVTwAuSQlGGloNDSIrUiPYI52DQNBNuu8FOoo835u61rzCLb6owEdCMiCnj+ypZd0dXtEBWmxbb0FbxEBLif4MUKVNAL91JfI3ZXd5Gu3s1aEJ4OoRDGSbnI6xBw6hRiDv2zzZjD+Dwpdd3J3eN0pihO53y4bYDXMUoXrIwUUNXXyw4brvtbFUPFSRRgz/jzCTQvoBMrfsSojol9nxxDZ6Dq0Dk+2mDKzw==",
+        "iv": "K8DWa4MG8Wo+Ht3kQfRM7mxK4x5RLki54EI65C3YuL8dSJ7DvXC6O4TxS0uJC7aQfmjmDR2KqVPj28VGHaJ6tPrWHf0684KcSUHIPcIRb29JFeb6aLV79VQZMqa7Dqypb1o6x6cB3ButX3i8RDARtW7d3Arous2EAYqS7j1GCuVn9NPpSmQmAqHXW7G9FnRUWaDtaaZOAPLtT4djrFQ7Q13mMHUThgPRtPi2r0NPPLbH+2PhbzQgo1fCmW6JdVdkdrk20MUdvPWg7/g1Qr4HWq4hEOKAymL3WWVVAVBJvsZRioPsUYg/9PAjDEqQKcRwYESs1JS6PQBXbC3K4uhyjg=="
+      },
+      "expected": {
+        "data": {
+          "tagName": "3.2.0",
+          "name": "RELEASE"
+        }
+      }
+    },
+    {
+      "envelope": {
+        "data": "nZhtvYZPI87nDQvwKsbHy6GsvCrA42hPMtaXU7okYM1O34wNPeX2+JkuMDn9PO2j/J2Acro4w8rUpuV+oTdMc/kZmTY=",
+        "privateKey": "aU1vg7OcXph5HbKk3mQpQA1t7wrau8yVJ1fWDmv/4wcLK8Zxp0o4lnjaWdaImabpP2BDBqfesHN169Mt7rLs0Ils3lx0HZSqrRf156sTL6gVUtBCSlf3A7XDQcKQx1iDrPhrr3QsCaJ4e61rrTA8ZYB0Z0/Y3VG1+9o63NvpHzBZE7N2WkghIoTc955U7gZccp5A3Mq32cqHPWmru7CY5pzjMfHcAjII6EAZwe80BvNcHc2kgWPj7OzfNonKeju8JUqLPLcDUFU8BYua4n+9aduDkXYFF6C3k/xRaPZhDY/MvtIYJ+oDrFg99rjO03pkh27w0EST5GqFccdVJeyUbg==",
+        "iv": "Z6q3Uoh0E6EXmbEjMQezcBranzE4smKYJVcHp0ELKuw7ZpcMHIhbeXyGqvyXHHg7GxVAPqMfeLkvYg0r6GFn5obezez0g4nNR+FiLZbUgArKupb6WbJ9mfpLoBAyhrJ9vdX/nyw9yA07gFlZQk7o4JfSsalvd1pSLoK+1HDK4j6NBWrdaFHTW1Q2XVro3Hpu+FrItbVwuQiuUrGpUoW9QI1TAdBl/vYs4M3BvB+wC1bSl7bAhMHs+TOURWyuB5wmDoXM/6wKGu5GgMMSUnVg7xCBr6eBw5lTrhfV2ogJ0i0EsJK8+teGEBLrkuTGZnupVSzB87hRnzmWEBsXIKhRvw=="
+      },
+      "expected": {
+        "data": {
+          "tagName": "3.1.0",
+          "name": "DEPRECATED"
+        }
+      }
+    },
+    {
+      "envelope": {
+        "data": "XhVvGuQddRoeBYWXZSKr8fsatc8tJ47AGb/zjZoFzaExX62w/DemOugWtrajml6Q8PyXpGN4QL2VTU5pUe/dVNToKjXD+bHydR8pF1NSIcParTET//VGOO01sFSde1NP4jN0tD7Wxmzg/8g=",
+        "privateKey": "ZsdnHTWANsgwv6Ya2vD0WjJDilMRoYRBFS0C3S5epc+J+lyGHQu4uPSscInnysl1VnPTdo+IayfetKz5R8c32V+FVZFMw0i7cJtMUeB6Lm+NdwDg/dC0Y5VznAu5C9mNtlofLCHxSQvEuMU178w/Y9vSVBKV2/y6Eb7115Rk3cRGPHicdQGS5fzHaziar79UmILRxSGnOqx6EQ7/6BuQpfEy6QA9/JaZm59EFNLa8UDwjid732zHxaJsdBwJHS8JmXGYcXJJa+dfkUzX9xVP9nALHysF0I9smq85CMYozc//6xQc5aqg78kxwrNSa8XgTcdM+358fJXxnjmWseznRQ==",
+        "iv": "KR2XvbFoLm3wSP9ErQFzOMqyYTyfO55mnM+nPNJnc2XgoOnA4fJNMPZQPlsapsv1a6Et3gmMNFfBQdB5SYrlZXODbpFyHIJ5UcX+WxSV7eoXScieSjSWJYt3UxDjKWs39KCtmhcW7DWQs18CdkCV5n2ZJpVDk/LYUZpXlD1nwsUfoDLQER8RVb8ntaNv00S4f18myMBA35TREC2fQGKCVD53wBhGeJryS20vQnRo7C09n+ENKLPhWFM39QaoSoc/PG3/AAltI4d8qiF4zkvtlXuSJ+YTjuTVIZG7An8k+sP60N+zKuLYgQmet6YAZaeSIe2CdpJHceuABURHNnMAbw=="
+      },
+      "expected": {
+        "data": {
+          "tagName": "3.1.5",
+          "name": "Đã có phiên bản mới — Câu cá VIP 🎣"
+        }
+      }
+    }
+  ]
+}
