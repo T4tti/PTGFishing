@@ -259,3 +259,39 @@ fn test_click_scaling_against_python_vectors() {
         }
     }
 }
+
+
+#[derive(Deserialize)]
+struct PatternFixtures {
+    offset_balo: usize,
+    cases: Vec<PatternCase>,
+}
+
+#[derive(Deserialize)]
+struct PatternCase {
+    name: String,
+    base_addr: usize,
+    data_hex: String,
+    expected: Vec<usize>,
+}
+
+fn decode_hex(s: &str) -> Vec<u8> {
+    assert_eq!(s.len() % 2, 0);
+    (0..s.len())
+        .step_by(2)
+        .map(|i| u8::from_str_radix(&s[i..i + 2], 16).expect("hex byte"))
+        .collect()
+}
+
+#[test]
+fn test_pattern_vectors_against_python() {
+    let raw = include_str!("../../../fixtures/pattern_vectors.json");
+    let fixtures: PatternFixtures = serde_json::from_str(raw).expect("parse pattern_vectors.json");
+    assert_eq!(fixtures.offset_balo, ltfishing_core::pattern::OFFSET_BALO);
+
+    for c in fixtures.cases {
+        let bytes = decode_hex(&c.data_hex);
+        let got = ltfishing_core::pattern::scan_bytes_for_balo(c.base_addr, &bytes);
+        assert_eq!(got, c.expected, "pattern case {}", c.name);
+    }
+}
