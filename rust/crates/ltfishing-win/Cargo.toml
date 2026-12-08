@@ -1,0 +1,7 @@
+[package]
+name = "ltfishing-win"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+ltfishing-core = { path = "../ltfishing-core" }
