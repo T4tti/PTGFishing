@@ -9,13 +9,13 @@ Decision: Viết lại toàn bộ ứng dụng thành một file thực thi Pure
 Consequences: Không phụ thuộc môi trường Python trên máy người dùng; giảm mạnh kích thước phân phối và loại bỏ chi phí FFI/copy buffer khi quét RAM. Không dùng bridge PyO3 ở runtime cuối cùng.
 
 ## ADR-002: Thư viện GUI `eframe` / `egui` với luồng xử lý tách biệt
-Status: accepted (2026-12-08)
+Status: superseded by ADR-007 (2026-12-08) — giữ nguyên `eframe` / `egui` + `mpsc`, thay giao diện hồng Tkinter cũ bằng Dark Layered Dashboard (`440x500`)
 Context: Giao diện hiện tại (`src/UI.py`) là cửa sổ Tkinter cố định `470x490`, nền hồng `#efa7b5`, có các bộ đếm màu sắc riêng theo độ hiếm cá và hộp thoại phụ `Shutdown Option`. Trong bản Python, các thread nền (`onConnect`, `onStart`) gọi trực tiếp `label.config(...)` gây rủi ro race condition với UI thread.
 Decision: Dùng `eframe` / `egui` (backend `glow`) tái tạo giao diện `470x490` nền `#efa7b5`, các bộ đếm màu sắc và modal `Shutdown Option`. Tách hoàn toàn vòng lặp câu cá và tác vụ nền sang worker thread riêng, giao tiếp với UI qua `std::sync::mpsc` channels và cờ dừng `Arc<AtomicBool>`. Nạp font TrueType hệ thống Windows (`C:\Windows\Fonts\segoeui.ttf`, fallback `comic.ttf` / `arial.ttf`) vào `egui::FontDefinitions` để hiển thị đầy đủ dấu tiếng Việt.
 Consequences: Sửa triệt để lỗi thread-safety của Tkinter; giữ nguyên bố cục và nhãn tiếng Việt quen thuộc. Yêu cầu máy chạy hỗ trợ OpenGL tối thiểu cho `glow` (có thể cân nhắc fallback `native-windows-gui` nếu gặp môi trường không có GPU/RDP sau này bằng ADR mới).
 
 ## ADR-003: Phạm vi tính năng & Dọn bỏ Dead Code
-Status: accepted (2026-12-08)
+Status: superseded by ADR-007 (2026-12-08) — loại bỏ thêm các tính năng Khóa máy, Tắt máy (Shutdown Option) và Báo lỗi (Facebook link) theo yêu cầu người dùng
 Context: Mã nguồn `src/` chứa một số phần không được gọi hoặc đã vô hiệu hóa hoàn toàn: `ImageServiceWin.findImg` (`cv2.matchTemplate` không có caller), nút `Tùy chọn` (`optionBut` luôn `DISABLED`, `onOption` rỗng), `ckSellFish` và 12 cờ `ckKeep*` luôn `False`, `tapOKSaleButton` / `tapOKSellCrowned` rỗng, `util.encryptRequest` không được gọi, và optional import `screen_brightness_control` không nằm trong `requirements.txt`.
 Decision: Bảo toàn 100% hành vi đang hoạt động thực tế của LTFishing (kiểm tra phiên bản từ `https://min.letong.io.vn/info/version/v2` giải mã RSA-OAEP-SHA256 + AES-256-GCM, fail-open khi mất mạng/lỗi server; dò LDPlayer & MEmu; quét RAM chunk 64 MB tìm `baloAddress`; auto-fishing FSM state `0..25`; phân loại độ hiếm cá; xử lý card/popup/rác; khóa máy `LockWorkStation` & hẹn giờ tắt máy `shutdown -s -t` / `-a`). Dọn bỏ toàn bộ dead code nêu trên (giữ `encrypt_request` chỉ nếu cần test đối chứng hoặc bỏ khỏi app runtime).
 Consequences: Loại bỏ hoàn toàn nhu cầu kéo `opencv-python` và `Pillow` vào bản Rust; mã nguồn gọn, dễ kiểm thử và bảo trì.
@@ -37,3 +37,9 @@ Status: accepted (2026-12-08)
 Context: LTFishing cần quyền Administrator để gọi `OpenProcess` / `ReadProcessMemory` vào tiến trình giả lập và gửi `SendMessage` vào cửa sổ render.
 Decision: Target chuẩn `x86_64-pc-windows-msvc` cho Windows 10/11 64-bit. Đóng gói 1 file duy nhất `LTFishing.exe` (`#![windows_subsystem = "windows"]`, tối ưu release `lto = true`, `strip = true`), nhúng icon `src/assets/icons8-shark-lineal-color-96.ico` và manifest yêu cầu quyền `requireAdministrator` qua `winresource`. Áp dụng quy trình 3 Wave với điểm dừng báo cáo bắt buộc cho người dùng duyệt sau mỗi Wave (Wave 1 → Wave 2 → Wave 3).
 Consequences: Người dùng chỉ cần chạy 1 file `.exe` duy nhất (Windows tự bật UAC prompt); giữ nguyên `src/` để đối chiếu song song đến khi chốt cutover.
+
+## ADR-007: Loại bỏ Khóa máy/Tắt máy/Báo lỗi & Tái thiết kế UI theo ui-ux-pro-max
+Status: accepted (2026-12-08)
+Context: Người dùng yêu cầu loại bỏ các tính năng phụ (`Khóa máy`, `Tắt máy` + modal hẹn giờ, `Báo lỗi` mở link Facebook) để app tập trung hoàn toàn vào auto câu cá, đồng thời áp dụng quy chuẩn `ui-ux-pro-max` nâng cấp giao diện thay cho bố cục hồng Tkinter cũ (`#efa7b5`).
+Decision: Loại bỏ toàn bộ nút/hộp thoại và Win32 helper của `Khóa máy` (`LockWorkStation`, `is_device_locked`, `is_screen_capturable`), `Tắt máy` (`shutdown -s -t` / `-a`), và `Báo lỗi` (`FACEBOOK_SUPPORT_URL`). Tái thiết kế cửa sổ `eframe`/`egui` (`440x500`) theo phong cách Dark Layered Dashboard (`#0F1221` canvas, `#171C30` cards, `#1E2540` elevated tiles, `#7C3AED` primary, `#10B981` Start CTA, `#F43F5E` Stop CTA, `#F1F5F9`/`#94A3B8` text), dùng `segoeui.ttf` cho văn bản tiếng Việt + `consola.ttf` tabular monospace cho đồng hồ/bộ đếm, và nhúng logo cá mập trực tiếp làm texture tiêu đề.
+Consequences: Giao diện gọn gàng, độ tương phản cao, số liệu rõ ràng kèm nhãn tiếng Việt (không phụ thuộc màu sắc đơn lẻ) và giảm phụ thuộc Win32 (`Win32_System_Shutdown` được gỡ bỏ).

@@ -1,14 +1,11 @@
 use std::time::Instant;
 
-use ltfishing_win::capture::{is_screen_capturable, WinCapture};
+use ltfishing_win::capture::WinCapture;
 use ltfishing_win::memory::ProcessHandle;
-use ltfishing_win::process::{discover_emulators, is_device_locked, resolve_headless_pid};
+use ltfishing_win::process::{discover_emulators, resolve_headless_pid};
 
 fn main() {
     let scan_enabled = std::env::args().any(|a| a == "--scan");
-
-    println!("device_locked: {}", is_device_locked());
-    println!("screen_capturable: {}", is_screen_capturable());
 
     let inv = discover_emulators();
     println!(

@@ -444,16 +444,6 @@ pub fn resolve_headless_pid(inv: &EmuInventory, emu_name: &str) -> Option<u32> {
     inv.headless.first().and_then(|h| h.headless_pid)
 }
 
-pub fn is_device_locked() -> bool {
-    let mut sys = System::new();
-    sys.refresh_processes_specifics(ProcessesToUpdate::All, true, ProcessRefreshKind::nothing());
-    sys.processes().values().any(|p| {
-        p.name()
-            .to_string_lossy()
-            .eq_ignore_ascii_case("logonui.exe")
-    })
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

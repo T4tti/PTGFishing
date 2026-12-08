@@ -10,15 +10,14 @@ use ltfishing_core::vision::{
 use windows::core::{w, HSTRING, PCWSTR};
 use windows::Win32::Foundation::{HWND, RECT};
 use windows::Win32::Graphics::Gdi::{
-    BitBlt, CreateCompatibleBitmap, CreateCompatibleDC, DeleteDC, DeleteObject, GetDIBits,
-    GetWindowDC, ReleaseDC, SelectObject, BITMAPINFO, BITMAPINFOHEADER, BI_RGB, DIB_RGB_COLORS,
-    HBITMAP, HDC, HGDIOBJ, SRCCOPY,
+    CreateCompatibleBitmap, CreateCompatibleDC, DeleteDC, DeleteObject, GetDIBits, GetWindowDC,
+    ReleaseDC, SelectObject, BITMAPINFO, BITMAPINFOHEADER, BI_RGB, DIB_RGB_COLORS, HBITMAP, HDC,
+    HGDIOBJ,
 };
 use windows::Win32::Storage::Xps::{PrintWindow, PRINT_WINDOW_FLAGS};
-use windows::Win32::System::Shutdown::LockWorkStation;
 use windows::Win32::UI::Shell::{GetScaleFactorForDevice, DEVICE_PRIMARY};
 use windows::Win32::UI::WindowsAndMessaging::{
-    FindWindowExW, FindWindowW, GetDesktopWindow, GetWindowRect, IsWindow,
+    FindWindowExW, FindWindowW, GetWindowRect, IsWindow,
 };
 
 use crate::error::WinError;
@@ -377,43 +376,6 @@ impl WinCapture {
         thread::sleep(Duration::from_millis(150));
         Ok(frame)
     }
-}
-
-pub fn is_screen_capturable() -> bool {
-    // SAFETY: `GetDesktopWindow` returns the desktop HWND; RAII guards manage DCs & bitmap.
-    let desktop = unsafe { GetDesktopWindow() };
-    // SAFETY: `desktop` is a valid HWND.
-    let dc = unsafe { GetWindowDC(desktop) };
-    if dc.is_invalid() {
-        return false;
-    }
-    let _dc_guard = WindowDcGuard(desktop, dc);
-
-    // SAFETY: `dc` is a valid HDC.
-    let mem_dc = unsafe { CreateCompatibleDC(dc) };
-    if mem_dc.is_invalid() {
-        return false;
-    }
-    let _mem_dc_guard = CompatDcGuard(mem_dc);
-
-    // SAFETY: `dc` is a valid HDC for a 1x1 test bitmap.
-    let bmp = unsafe { CreateCompatibleBitmap(dc, 1, 1) };
-    if bmp.is_invalid() {
-        return false;
-    }
-    let _bmp_guard = BitmapGuard(bmp);
-
-    // SAFETY: `mem_dc` and `bmp` are valid GDI handles.
-    let old = unsafe { SelectObject(mem_dc, HGDIOBJ(bmp.0)) };
-    let _sel = SelectedObjectGuard(mem_dc, old);
-
-    // SAFETY: `mem_dc` and `dc` are valid; copies 1x1 pixel to verify desktop capture works.
-    unsafe { BitBlt(mem_dc, 0, 0, 1, 1, dc, 0, 0, SRCCOPY) }.is_ok()
-}
-
-pub fn lock_workstation() -> bool {
-    // SAFETY: `LockWorkStation` takes no parameters and has no memory safety invariants.
-    unsafe { LockWorkStation() }.is_ok()
 }
 
 #[cfg(test)]
