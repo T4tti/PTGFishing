@@ -81,7 +81,6 @@ fn test_rust_encrypt_decrypt_roundtrip() {
     assert!(req_env.get("iv").and_then(Value::as_str).is_some());
 }
 
-
 #[derive(Deserialize)]
 struct VisionFixtures {
     crop_cases: Vec<CropCase>,
@@ -186,19 +185,69 @@ fn test_vision_against_python_vectors() {
         let bg = frame.get_fish_background_img().expect("bg");
         let res = frame.get_result_screen_img().expect("res");
         let e = &pc.expected;
-        assert_eq!(frame.is_popup_fish(), e.is_popup_fish, "{} is_popup_fish", pc.name);
-        assert_eq!(bg.is_white_type(), e.is_white_type, "{} is_white_type", pc.name);
-        assert_eq!(bg.is_green_type(), e.is_green_type, "{} is_green_type", pc.name);
-        assert_eq!(bg.is_blue_type(), e.is_blue_type, "{} is_blue_type", pc.name);
-        assert_eq!(bg.is_purple_type(), e.is_purple_type, "{} is_purple_type", pc.name);
-        assert_eq!(bg.is_vvip_type(), e.is_vvip_type, "{} is_vvip_type", pc.name);
+        assert_eq!(
+            frame.is_popup_fish(),
+            e.is_popup_fish,
+            "{} is_popup_fish",
+            pc.name
+        );
+        assert_eq!(
+            bg.is_white_type(),
+            e.is_white_type,
+            "{} is_white_type",
+            pc.name
+        );
+        assert_eq!(
+            bg.is_green_type(),
+            e.is_green_type,
+            "{} is_green_type",
+            pc.name
+        );
+        assert_eq!(
+            bg.is_blue_type(),
+            e.is_blue_type,
+            "{} is_blue_type",
+            pc.name
+        );
+        assert_eq!(
+            bg.is_purple_type(),
+            e.is_purple_type,
+            "{} is_purple_type",
+            pc.name
+        );
+        assert_eq!(
+            bg.is_vvip_type(),
+            e.is_vvip_type,
+            "{} is_vvip_type",
+            pc.name
+        );
         assert_eq!(crown.is_crowned(), e.is_crowned, "{} is_crowned", pc.name);
-        assert_eq!(res.is_in_closeable_screen(), e.is_in_closeable_result, "{} is_in_closeable_result", pc.name);
-        assert_eq!(frame.is_popup_appear(), e.is_popup_appear, "{} is_popup_appear", pc.name);
+        assert_eq!(
+            res.is_in_closeable_screen(),
+            e.is_in_closeable_result,
+            "{} is_in_closeable_result",
+            pc.name
+        );
+        assert_eq!(
+            frame.is_popup_appear(),
+            e.is_popup_appear,
+            "{} is_popup_appear",
+            pc.name
+        );
         assert_eq!(frame.is_trash(), e.is_trash, "{} is_trash", pc.name);
         assert_eq!(frame.is_card(), e.is_card, "{} is_card", pc.name);
-        assert_eq!(frame.is_opening_card(), e.is_opening_card, "{} is_opening_card", pc.name);
-        assert_eq!(frame.is_balo_appear(), e.is_balo_appear, "{} is_balo_appear", pc.name);
+        assert_eq!(
+            frame.is_opening_card(),
+            e.is_opening_card,
+            "{} is_opening_card",
+            pc.name
+        );
+        assert_eq!(
+            frame.is_balo_appear(),
+            e.is_balo_appear,
+            "{} is_balo_appear",
+            pc.name
+        );
     }
 }
 
@@ -250,16 +299,31 @@ fn test_click_scaling_against_python_vectors() {
         for (name, exp) in &c.actions {
             let pt = action_point(map_action(name)).expect("action point");
             let (gx, gy) = scale_click(emu, c.win_w, c.win_h, pt);
-            assert_eq!([gx, gy], *exp, "{} {}x{} {}", c.emu_type, c.win_w, c.win_h, name);
+            assert_eq!(
+                [gx, gy],
+                *exp,
+                "{} {}x{} {}",
+                c.emu_type,
+                c.win_w,
+                c.win_h,
+                name
+            );
         }
         for s in &c.inventory_slots {
             let pt = action_point(ClickAction::InventorySlot(s.slot)).expect("slot point");
             let (gx, gy) = scale_click(emu, c.win_w, c.win_h, pt);
-            assert_eq!([gx, gy], s.out, "{} {}x{} slot {}", c.emu_type, c.win_w, c.win_h, s.slot);
+            assert_eq!(
+                [gx, gy],
+                s.out,
+                "{} {}x{} slot {}",
+                c.emu_type,
+                c.win_w,
+                c.win_h,
+                s.slot
+            );
         }
     }
 }
-
 
 #[derive(Deserialize)]
 struct PatternFixtures {

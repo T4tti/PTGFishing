@@ -140,8 +140,11 @@ mod tests {
         let dir = tempfile::tempdir().expect("tempdir");
         let json_path = dir.path().join("settings.json");
         let letong_path = dir.path().join("LETONG");
-        std::fs::write(&letong_path, make_protocol5_pickle("0 0 0 0 0 0 0 0 0 0 0 0 0 12"))
-            .expect("write letong");
+        std::fs::write(
+            &letong_path,
+            make_protocol5_pickle("0 0 0 0 0 0 0 0 0 0 0 0 0 12"),
+        )
+        .expect("write letong");
 
         // Migrates from LETONG when settings.json missing
         assert_eq!(

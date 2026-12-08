@@ -34,7 +34,10 @@ pub fn scan_bytes_for_balo(base_addr: usize, data: &[u8]) -> Vec<usize> {
             break;
         }
         if data[idx + 12..idx + 14] == PATTERN_SUFFIX {
-            if let Some(addr) = base_addr.checked_add(idx).and_then(|a| a.checked_add(OFFSET_BALO)) {
+            if let Some(addr) = base_addr
+                .checked_add(idx)
+                .and_then(|a| a.checked_add(OFFSET_BALO))
+            {
                 matches.push(addr);
             }
         }
@@ -118,10 +121,7 @@ mod tests {
         // 3. Exactly at end of region: 150 - 14 = 136
         write_pattern(&mut mem, 136, 0x33);
 
-        let reader = SliceReader {
-            base: 0x10000,
-            mem,
-        };
+        let reader = SliceReader { base: 0x10000, mem };
         let regions = [MemoryRegion {
             base: 0x10000,
             size: 150,

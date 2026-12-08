@@ -145,10 +145,10 @@ impl BgrFrame {
         let scale_x = img_w as f64 / f64::from(DEFAULT_WINDOW_WIDTH);
         let scale_y = img_h as f64 / f64::from(DEFAULT_WINDOW_HEIGHT);
 
-        let new_x = ((f64::from(x) * scale_x).ceil() as isize).clamp(0, (img_w - 1) as isize)
-            as usize;
-        let new_y = ((f64::from(y) * scale_y).ceil() as isize).clamp(0, (img_h - 1) as isize)
-            as usize;
+        let new_x =
+            ((f64::from(x) * scale_x).ceil() as isize).clamp(0, (img_w - 1) as isize) as usize;
+        let new_y =
+            ((f64::from(y) * scale_y).ceil() as isize).clamp(0, (img_h - 1) as isize) as usize;
         let new_w = ((f64::from(w) * scale_x).ceil() as isize).max(1) as usize;
         let new_h = ((f64::from(h) * scale_y).ceil() as isize).max(1) as usize;
 
@@ -227,9 +227,13 @@ impl BgrFrame {
     }
 
     pub fn is_crowned(&self) -> bool {
-        self.data
-            .chunks_exact(3)
-            .any(|px| color_match(BgrColor([px[0], px[1], px[2]]), CROWN_ARRAY, COLOR_TOLERANCE))
+        self.data.chunks_exact(3).any(|px| {
+            color_match(
+                BgrColor([px[0], px[1], px[2]]),
+                CROWN_ARRAY,
+                COLOR_TOLERANCE,
+            )
+        })
     }
 
     pub fn is_in_closeable_screen(&self) -> bool {
