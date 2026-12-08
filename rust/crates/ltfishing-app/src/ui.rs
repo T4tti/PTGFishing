@@ -468,7 +468,7 @@ impl LtFishingApp {
             .fill(BG_CARD)
             .stroke(Stroke::new(1.0_f32, BORDER_CARD))
             .rounding(Rounding::same(12.0))
-            .inner_margin(egui::Margin::same(12.0))
+            .inner_margin(egui::Margin::symmetric(12.0, 10.0))
     }
 
     fn section_title(ui: &mut egui::Ui, title: &str) {
@@ -520,7 +520,7 @@ impl LtFishingApp {
                     .rounding(Rounding::same(12.0))
                     .inner_margin(egui::Margin::symmetric(10.0, 5.0))
                     .show(ui, |ui| {
-                        ui.horizontal(|ui| {
+                        ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
                             ui.spacing_mut().item_spacing.x = 6.0;
                             Self::draw_dot(ui, dot_color, 4.0);
                             ui.label(RichText::new(label).size(11.5).strong().color(TEXT_PRIMARY));
@@ -547,7 +547,7 @@ impl LtFishingApp {
 
                 ui.add_enabled_ui(controls_enabled, |ui| {
                     egui::ComboBox::from_id_salt("emu_select")
-                        .width(196.0)
+                        .width(214.0)
                         .selected_text(if self.selected_emu.is_empty() {
                             "Chưa tìm thấy giả lập"
                         } else {
@@ -647,9 +647,14 @@ impl LtFishingApp {
                         .color(start_text),
                 )
                 .fill(start_fill)
-                .stroke(Stroke::NONE)
-                .min_size(Vec2::new(cols[0].available_width(), 36.0));
-                if cols[0].add_enabled(can_start, start_btn).clicked() {
+                .stroke(Stroke::NONE);
+                let start_clicked = cols[0]
+                    .add_enabled_ui(can_start, |ui| {
+                        ui.add_sized(Vec2::new(ui.available_width(), 38.0), start_btn)
+                    })
+                    .inner
+                    .clicked();
+                if start_clicked {
                     self.start_fishing(ctx);
                 }
 
@@ -667,9 +672,14 @@ impl LtFishingApp {
                         .color(stop_text),
                 )
                 .fill(stop_fill)
-                .stroke(stop_stroke)
-                .min_size(Vec2::new(cols[1].available_width(), 36.0));
-                if cols[1].add_enabled(can_stop, stop_btn).clicked() {
+                .stroke(stop_stroke);
+                let stop_clicked = cols[1]
+                    .add_enabled_ui(can_stop, |ui| {
+                        ui.add_sized(Vec2::new(ui.available_width(), 38.0), stop_btn)
+                    })
+                    .inner
+                    .clicked();
+                if stop_clicked {
                     self.stop_fishing();
                 }
             });
@@ -682,6 +692,7 @@ impl LtFishingApp {
                 .rounding(Rounding::same(8.0))
                 .inner_margin(egui::Margin::symmetric(10.0, 7.0))
                 .show(ui, |ui| {
+                    ui.set_min_width(ui.available_width());
                     ui.horizontal(|ui| {
                         let dot_color = if self.state.fishing_active {
                             ACCENT_SUCCESS
@@ -706,7 +717,7 @@ impl LtFishingApp {
             .fill(BG_ELEVATED)
             .stroke(Stroke::new(1.0_f32, accent.gamma_multiply(0.4)))
             .rounding(Rounding::same(8.0))
-            .inner_margin(egui::Margin::symmetric(10.0, 8.0))
+            .inner_margin(egui::Margin::symmetric(10.0, 6.0))
             .show(ui, |ui| {
                 ui.set_min_width(ui.available_width());
                 ui.horizontal(|ui| {
@@ -870,7 +881,7 @@ impl eframe::App for LtFishingApp {
 
 pub fn run_ui(exe_dir: PathBuf) -> Result<(), eframe::Error> {
     let mut viewport = egui::ViewportBuilder::default()
-        .with_inner_size([440.0, 500.0])
+        .with_inner_size([460.0, 565.0])
         .with_resizable(false)
         .with_maximize_button(false);
     if let Some(icon) = load_window_icon() {

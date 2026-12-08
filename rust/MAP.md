@@ -31,7 +31,7 @@ Xây dựng ứng dụng Pure Rust Windows x64 (`LTFishing.exe`, single binary) 
 | Wave 2 | `ltfishing-win::live-probe` | — | `done` | `examples/probe_emu.rs` biên dịch & chạy kiểm chứng `is_device_locked`, `is_screen_capturable` khớp `ImageGrab.grab()` |
 | **Checkpoint 2** | **Gate Wave 2** | — | `done` | Workspace `fmt`/`clippy` (`-D warnings`), `24/24` tests pass + `probe_emu` chạy OK |
 | Wave 3 | `ltfishing-app::boot-version` | [boot.py](file:///d:/LDPlayer/LTFishing/src/boot.py) | `done` | Check version `min.letong.io.vn`, Win32 `MessageBoxW`, `ShellExecuteW`, fail-open (`1/1` pass, `6fd88a2`) |
-| Wave 3 | `ltfishing-app::egui-ui` | [UI.py](file:///d:/LDPlayer/LTFishing/src/UI.py) | `done` | Dark Layered Dashboard `440x500` (`#0F1221`), font tiếng Việt + tabular monospace, badge trạng thái, 6 thẻ độ hiếm, worker `mpsc` (`2/2` pass) |
+| Wave 3 | `ltfishing-app::egui-ui` | [UI.py](file:///d:/LDPlayer/LTFishing/src/UI.py) | `done` | Dark Layered Dashboard `460x565` (`#0F1221`), font tiếng Việt + tabular monospace, badge trạng thái, 6 thẻ độ hiếm, worker `mpsc` (`2/2` pass) |
 | Wave 3 | `ltfishing-app::windows-packaging` | [setup.py](file:///d:/LDPlayer/LTFishing/src/setup.py) | `done` | Release `LTFishing.exe` (**5,161,984 bytes ≈ 4.92 MB** vs 200.7 MB Python), icon cá mập + UAC `requireAdministrator` |
 | **Checkpoint 3** | **Gate Wave 3** | — | `done` | `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace` (**27/27 pass**) + release build OK |
 
