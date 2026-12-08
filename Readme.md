@@ -1,6 +1,6 @@
 # LTFishing
 
-Công cụ tự động câu cá hỗ trợ các trình giả lập Android trên Windows (**LDPlayer**, **MEmu**), viết bằng **Pure Rust** thành 1 file thực thi `.exe` độc lập gọn nhẹ (~4,9 MB).
+Công cụ tự động câu cá game Play Together hỗ trợ trình giả lập Android trên Windows (**LDPlayer**, **MEmu**), viết bằng **Pure Rust** thành 1 file thực thi `.exe` độc lập gọn nhẹ (~4,9 MB).
 
 ---
 
