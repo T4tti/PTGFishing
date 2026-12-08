@@ -1,6 +1,16 @@
-.venv
-__pycache__
-build/*
+# Rust build outputs
+/target/
+**/*.rs.bk
+*.pdb
+
+# Runtime user settings
+settings.json
 LETONG
-rust/target/
+
+# Local IDE, OS, and agent scratch
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.agents/
 .superpowers/

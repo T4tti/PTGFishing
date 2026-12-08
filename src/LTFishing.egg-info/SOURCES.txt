@@ -1,5 +1,0 @@
-setup.py
-LTFishing.egg-info/PKG-INFO
-LTFishing.egg-info/SOURCES.txt
-LTFishing.egg-info/dependency_links.txt
-LTFishing.egg-info/top_level.txt
